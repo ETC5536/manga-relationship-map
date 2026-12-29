@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漫画関係図サイト｜リンクから登場人物の関係が分かる</title>
+<meta name="description" content="漫画のリンクを送ると、主人公を中心にした登場人物の関係図を作ります。家族・友達・敵・師匠・式神などのつながりを、スマホで見やすい図で確認できます。">
+<link rel="canonical" href="https://etc5536.github.io/manga-relationship-map/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="漫画関係図サイト">
+<meta property="og:title" content="漫画関係図サイト｜リンクから登場人物の関係が分かる">
+<meta property="og:description" content="漫画のリンクから、主人公を中心にした登場人物の関係図を作ります。サンプルは『結界師の一輪華』です。">
+<meta property="og:url" content="https://etc5536.github.io/manga-relationship-map/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="漫画関係図サイト｜リンクから登場人物の関係が分かる">
+<meta name="twitter:description" content="漫画のリンクから、主人公を中心にした登場人物の関係図を作ります。">
+<meta name="theme-color" content="#e85d75">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "漫画関係図サイト｜リンクから登場人物の関係が分かる",
+  "url": "https://etc5536.github.io/manga-relationship-map/",
+  "description": "漫画のリンクを送ると、主人公を中心にした登場人物の関係図を作ります。",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "about": {
+    "@type": "Thing",
+    "name": "漫画の登場人物関係図"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fff8f9; --card:#ffffff; --text:#2b2326; --muted:#75666c;
+    --accent:#e85d75; --accent-dark:#c73e57; --border:#f0d7dd;
+    --soft:#ffeef2; --green:#2a9d8f; --purple:#7b61b8; --blue:#3a86c8; --orange:#e09f3e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  header{background:linear-gradient(135deg,#ffe3ea,#fff3e0);padding:34px 18px 26px;text-align:center;border-bottom:1px solid var(--border)}
+  header .badge{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:999px;padding:3px 14px;font-size:13px;color:var(--accent-dark);font-weight:700}
+  h1{font-size:clamp(24px,6vw,38px);line-height:1.35;margin:14px auto 10px;max-width:760px}
+  header p{margin:0 auto;max-width:680px;color:#5c4a51}
+  main{max-width:920px;margin:0 auto;padding:20px 14px 44px}
+  section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 18px;margin:16px 0;box-shadow:0 4px 18px rgba(199,62,87,.06)}
+  h2{font-size:21px;margin:0 0 10px;line-height:1.45}
+  h3{font-size:16px;margin:18px 0 6px}
+  p{margin:8px 0}
+  .muted{color:var(--muted);font-size:14px}
+  label{font-weight:700;display:block;margin-bottom:6px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  input[type="url"]{flex:1 1 260px;min-width:0;font-size:16px;padding:13px 14px;border:2px solid var(--border);border-radius:12px;background:#fff;color:var(--text)}
+  input[type="url"]:focus{outline:3px solid #ffd3dd;border-color:var(--accent)}
+  button{font-size:16px;font-weight:700;border:0;border-radius:12px;padding:13px 20px;cursor:pointer}
+  .primary{background:var(--accent);color:#fff}
+  .primary:active{background:var(--accent-dark)}
+  .secondary{background:var(--soft);color:var(--accent-dark);border:1px solid var(--border)}
+  .result{display:none;margin-top:16px;background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:14px}
+  .result.show{display:block}
+  .result code{display:block;word-break:break-all;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+  .notice{background:#fff8e6;border:1px solid #f2ddab;border-radius:12px;padding:12px 14px;font-size:14px}
+  ol,ul{padding-left:1.4em;margin:8px 0}
+  li{margin:5px 0}
+  .diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  svg{width:100%;min-width:520px;height:auto;display:block}
+  @media (max-width:560px){ svg{min-width:480px} section{padding:17px 14px} button{width:100%} .row button{width:auto;flex:1 1 140px} }
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px}
+  .legend span{background:#fff;border:1px solid var(--border);border-radius:999px;padding:3px 11px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 34px}
+  a{color:var(--accent-dark)}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">無料・登録不要・スマホ対応</span>
+  <h1>漫画関係図サイト</h1>
+  <p>漫画のリンクから、主人公を中心にした登場人物の関係図を作ります。家族・友達・敵・師匠・式神などのつながりが、一目で分かります。</p>
+</header>
+
+<main>
+  <section aria-labelledby="request-title">
+    <h2 id="request-title">漫画のリンクを入れてください</h2>
+    <p>関係図を作りたい漫画のページのリンクを貼ってください。ピッコマ、カクヨム、小説家になろう、公式サイトなど、作品が分かるリンクで大丈夫です。</p>
+    <form id="link-form">
+      <label for="manga-url">漫画のリンク</label>
+      <div class="row">
+        <input id="manga-url" name="manga-url" type="url" inputmode="url" autocomplete="url" placeholder="https://piccoma.com/web/product/..." required>
+        <button class="primary" type="submit">関係図を作る</button>
+      </div>
+    </form>
+    <div id="result" class="result" role="status" aria-live="polite">
+      <strong>リンクを受け付けました。</strong>
+      <p>このサイトだけでは漫画の中身を自動解析できません。下の文をコピーして<strong>クマに送ると、関係図を作ります。</strong></p>
+      <code id="request-text"></code>
+      <div class="row">
+        <button class="primary" type="button" id="copy-button">文をコピーする</button>
+        <button class="secondary" type="button" id="clear-button">入力を消す</button>
+      </div>
+      <p class="muted" id="copy-status"></p>
+    </div>
+    <p class="notice">正直にお知らせします。このページは静的サイトなので、貼られたリンク先を勝手に読んで自動で関係図を作ることはできません。リンクはこの端末のブラウザ内にだけ保存され、外部サーバーには送信されません。</p>
+  </section>
+
+  <section aria-labelledby="sample-title">
+    <h2 id="sample-title">サンプル：『結界師の一輪華』関係図</h2>
+    <p>主人公・一瀬華を真ん中に置いた関係図です。横にスクロールすると、スマホでも大きく見られます。</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 720 620" role="img" aria-label="結界師の一輪華の人物関係図。中心は一瀬華。契約結婚相手は一ノ宮朔、双子の姉は一瀬葉月、兄は一瀬柳、義弟で同級生は一ノ宮望、親友は三井鈴、式神はあずは、葵、雅。">
+        <defs>
+          <marker id="arrow-pink" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e85d75"/></marker>
+          <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7b61b8"/></marker>
+          <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#3a86c8"/></marker>
+          <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2a9d8f"/></marker>
+          <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e09f3e"/></marker>
+        </defs>
+
+        <g fill="none" stroke-width="2.5">
+          <path d="M360 252 L360 142" stroke="#e85d75" marker-end="url(#arrow-pink)"/>
+          <path d="M292 282 L168 198" stroke="#7b61b8" marker-end="url(#arrow-purple)"/>
+          <path d="M428 282 L552 218" stroke="#3a86c8" marker-end="url(#arrow-blue)"/>
+          <path d="M252 318 L158 330" stroke="#e09f3e" marker-end="url(#arrow-orange)"/>
+          <path d="M468 318 L562 338" stroke="#e09f3e" marker-end="url(#arrow-orange)"/>
+          <path d="M300 368 L185 462" stroke="#2a9d8f" marker-end="url(#arrow-green)"/>
+          <path d="M360 388 L360 486" stroke="#2a9d8f" marker-end="url(#arrow-green)"/>
+          <path d="M420 368 L535 462" stroke="#2a9d8f" marker-end="url(#arrow-green)"/>
+          <path d="M414 82 L536 82" stroke="#3a86c8" stroke-dasharray="6 5"/>
+        </g>
+
+        <g font-size="14" text-anchor="middle" fill="#4a3a40">
+          <text x="360" y="205" font-weight="700">契約結婚</text>
+          <text x="205" y="228">双子の姉</text>
+          <text x="515" y="238">兄</text>
+          <text x="205" y="306">義弟・同級生</text>
+          <text x="518" y="310">親友</text>
+          <text x="218" y="420">式神</text>
+          <text x="360" y="445">式神</text>
+          <text x="502" y="420">式神</text>
+          <text x="475" y="70">旧友</text>
+        </g>
+
+        <g text-anchor="middle">
+          <ellipse cx="360" cy="320" rx="112" ry="66" fill="#ffe3ea" stroke="#e85d75" stroke-width="3"/>
+          <text x="360" y="314" font-size="27" font-weight="800" fill="#7a1f33">一瀬 華</text>
+          <text x="360" y="342" font-size="13" fill="#7a1f33">主人公・力を隠す術者</text>
+
+          <circle cx="360" cy="82" r="56" fill="#fff0f3" stroke="#e85d75" stroke-width="2.5"/>
+          <text x="360" y="76" font-size="19" font-weight="700" fill="#333">一ノ宮 朔</text>
+          <text x="360" y="99" font-size="11" fill="#666">本家・若き当主</text>
+
+          <circle cx="592" cy="82" r="52" fill="#e7f2ff" stroke="#3a86c8" stroke-width="2"/>
+          <text x="592" y="76" font-size="16" font-weight="700" fill="#333">三光楼 雪笹</text>
+          <text x="592" y="98" font-size="11" fill="#666">朔の旧友</text>
+
+          <circle cx="118" cy="172" r="54" fill="#efeaff" stroke="#7b61b8" stroke-width="2.5"/>
+          <text x="118" y="166" font-size="18" font-weight="700" fill="#333">一瀬 葉月</text>
+          <text x="118" y="189" font-size="11" fill="#666">優秀な双子の姉</text>
+
+          <circle cx="602" cy="196" r="54" fill="#e7f2ff" stroke="#3a86c8" stroke-width="2.5"/>
+          <text x="602" y="190" font-size="18" font-weight="700" fill="#333">一瀬 柳</text>
+          <text x="602" y="213" font-size="11" fill="#666">兄・朔の側近</text>
+
+          <circle cx="105" cy="335" r="52" fill="#fff7e0" stroke="#e09f3e" stroke-width="2.5"/>
+          <text x="105" y="329" font-size="17" font-weight="700" fill="#333">一ノ宮 望</text>
+          <text x="105" y="352" font-size="11" fill="#666">朔の弟</text>
+
+          <circle cx="615" cy="342" r="52" fill="#fff7e0" stroke="#e09f3e" stroke-width="2.5"/>
+          <text x="615" y="336" font-size="18" font-weight="700" fill="#333">三井 鈴</text>
+          <text x="615" y="359" font-size="11" fill="#666">親友</text>
+
+          <circle cx="145" cy="502" r="50" fill="#e6f7f3" stroke="#2a9d8f" stroke-width="2.5"/>
+          <text x="145" y="496" font-size="18" font-weight="700" fill="#333">あずは</text>
+          <text x="145" y="519" font-size="11" fill="#666">蝶の式神</text>
+
+          <circle cx="360" cy="540" r="50" fill="#e6f7f3" stroke="#2a9d8f" stroke-width="2.5"/>
+          <text x="360" y="534" font-size="19" font-weight="700" fill="#333">葵</text>
+          <text x="360" y="557" font-size="11" fill="#666">侍型の式神</text>
+
+          <circle cx="575" cy="502" r="50" fill="#e6f7f3" stroke="#2a9d8f" stroke-width="2.5"/>
+          <text x="575" y="496" font-size="19" font-weight="700" fill="#333">雅</text>
+          <text x="575" y="519" font-size="11" fill="#666">天女型の式神</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="legend" aria-label="色の意味">
+      <span><i class="dot" style="background:#e85d75"></i>結婚・中心人物</span>
+      <span><i class="dot" style="background:#7b61b8"></i>姉妹</span>
+      <span><i class="dot" style="background:#3a86c8"></i>兄・旧友</span>
+      <span><i class="dot" style="background:#e09f3e"></i>友達・同級生</span>
+      <span><i class="dot" style="background:#2a9d8f"></i>式神</span>
+    </div>
+
+    <h3>この図の読み方</h3>
+    <ul>
+      <li><strong>一瀬華と一ノ宮朔</strong>は、契約結婚の相手同士です。朔が華の隠していた力を見抜いたことから関係が始まります。</li>
+      <li><strong>一瀬家は一ノ宮家の分家</strong>です。華と朔の結婚は、分家と本家を直接つなぐ関係でもあります。</li>
+      <li><strong>一瀬葉月</strong>は華の双子の姉、<strong>一瀬柳</strong>は兄で、柳は朔の側近でもあります。</li>
+      <li><strong>一ノ宮望</strong>は朔の弟で、華にとっては義弟であり同級生です。</li>
+      <li><strong>あずは・葵・雅</strong>は華の式神で、家族に近い存在です。</li>
+      <li><strong>三光楼雪笹</strong>は朔の旧友です。</li>
+    </ul>
+
+    <table>
+      <thead><tr><th>人物</th><th>華との関係</th><th>補足</th></tr></thead>
+      <tbody>
+        <tr><td>一ノ宮朔</td><td>契約結婚の相手</td><td>一ノ宮家の若き当主</td></tr>
+        <tr><td>一瀬葉月</td><td>双子の姉</td><td>優秀で期待されて育った</td></tr>
+        <tr><td>一瀬柳</td><td>兄</td><td>朔の側近</td></tr>
+        <tr><td>一ノ宮望</td><td>義弟・同級生</td><td>朔の弟</td></tr>
+        <tr><td>三井鈴</td><td>親友</td><td>立場に関係なく付き合える友達</td></tr>
+        <tr><td>あずは・葵・雅</td><td>式神</td><td>華を守る存在</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <h2 id="how-title">使い方</h2>
+    <ol>
+      <li>関係図を作りたい漫画のリンクをコピーします。</li>
+      <li>このページの入力欄に貼って、「関係図を作る」を押します。</li>
+      <li>出てきた文をコピーして、クマに送ります。</li>
+      <li>クマが作品名と登場人物を調べて、主人公を中心にした関係図を作ります。</li>
+    </ol>
+    <h3>作れる関係図</h3>
+    <ul>
+      <li>主人公を真ん中に置いた人物関係図</li>
+      <li>家族・恋愛・友達・敵・師匠・部下などの関係を矢印と文字で表示</li>
+      <li>家同士、組織同士、学校や部活のつながりも整理</li>
+      <li>ネタバレになる関係は、最初は伏せて作ることもできます</li>
+    </ul>
+    <h3>注意</h3>
+    <ul>
+      <li>リンク先のページにキャラ紹介がない場合、公式サイトや作品紹介など、確認できる情報から作ります。</li>
+      <li>関係がはっきり書かれていないものは、推測と分かるように分けます。</li>
+      <li>漫画の画像や公式イラストは使わず、名前と関係を図にしたオリジナルの図で作ります。</li>
+      <li>入力したリンクは、この端末のブラウザ内にだけ保存されます。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  漫画関係図サイト｜リンクから登場人物の関係が分かる
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('link-form');
+  var input = document.getElementById('manga-url');
+  var result = document.getElementById('result');
+  var requestText = document.getElementById('request-text');
+  var copyButton = document.getElementById('copy-button');
+  var clearButton = document.getElementById('clear-button');
+  var copyStatus = document.getElementById('copy-status');
+  var storageKey = 'manga-relationship-map:last-url';
+
+  function showResult(url) {
+    requestText.textContent = 'この漫画の関係図を作って: ' + url;
+    result.classList.add('show');
+    copyStatus.textContent = '';
+  }
+
+  try {
+    var saved = window.localStorage.getItem(storageKey);
+    if (saved) {
+      input.value = saved;
+      showResult(saved);
+    }
+  } catch (e) {
+    // 保存できないブラウザでも入力自体は使えるようにする
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var url = input.value.trim();
+    if (!url) return;
+    try {
+      window.localStorage.setItem(storageKey, url);
+    } catch (e) {}
+    showResult(url);
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  copyButton.addEventListener('click', function () {
+    var text = requestText.textContent;
+    function done() { copyStatus.textContent = 'コピーしました。クマに貼って送ってください。'; }
+    function failed() { copyStatus.textContent = 'コピーできませんでした。上の文を長押ししてコピーしてください。'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(failed);
+    } else {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy') ? done() : failed();
+      } catch (e) {
+        failed();
+      }
+      document.body.removeChild(area);
+    }
+  });
+
+  clearButton.addEventListener('click', function () {
+    input.value = '';
+    result.classList.remove('show');
+    requestText.textContent = '';
+    copyStatus.textContent = '';
+    try { window.localStorage.removeItem(storageKey); } catch (e) {}
+    input.focus();
+  });
+})();
+</script>
+</body>
+</html>

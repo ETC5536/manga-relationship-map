@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://etc5536.github.io/manga-relationship-map/sitemap.xml
