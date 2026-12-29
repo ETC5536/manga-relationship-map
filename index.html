@@ -52,8 +52,8 @@
   .muted{color:var(--muted);font-size:14px}
   label{font-weight:700;display:block;margin-bottom:6px}
   .row{display:flex;gap:10px;flex-wrap:wrap}
-  input[type="url"]{flex:1 1 260px;min-width:0;font-size:16px;padding:13px 14px;border:2px solid var(--border);border-radius:12px;background:#fff;color:var(--text)}
-  input[type="url"]:focus{outline:3px solid #ffd3dd;border-color:var(--accent)}
+  input[type="text"]{flex:1 1 260px;min-width:0;font-size:16px;padding:13px 14px;border:2px solid var(--border);border-radius:12px;background:#fff;color:var(--text)}
+  input[type="text"]:focus{outline:3px solid #ffd3dd;border-color:var(--accent)}
   button{font-size:16px;font-weight:700;border:0;border-radius:12px;padding:13px 20px;cursor:pointer}
   .primary{background:var(--accent);color:#fff}
   .primary:active{background:var(--accent-dark)}
@@ -87,11 +87,11 @@
 <main>
   <section aria-labelledby="request-title">
     <h2 id="request-title">漫画のリンクを入れてください</h2>
-    <p>関係図を作りたい漫画のページのリンクを貼ってください。ピッコマ、カクヨム、小説家になろう、公式サイトなど、作品が分かるリンクで大丈夫です。</p>
-    <form id="link-form">
-      <label for="manga-url">漫画のリンク</label>
+    <p>関係図を作りたい漫画のページのリンクを貼ってください。ピッコマの共有文のように、タイトル付き・https://なしでも大丈夫です。タイトルだけでも受け付けます。</p>
+    <form id="link-form" novalidate>
+      <label for="manga-url">漫画のリンク・タイトル</label>
       <div class="row">
-        <input id="manga-url" name="manga-url" type="url" inputmode="url" autocomplete="url" placeholder="https://piccoma.com/web/product/..." required>
+        <input id="manga-url" name="manga-url" type="text" inputmode="url" autocomplete="off" placeholder="『作品名』 #ピッコマ piccoma.com/web/product/...">
         <button class="primary" type="submit">関係図を作る</button>
       </div>
     </form>
@@ -260,8 +260,19 @@
   var copyStatus = document.getElementById('copy-status');
   var storageKey = 'manga-relationship-map:last-url';
 
-  function showResult(url) {
-    requestText.textContent = 'この漫画の関係図を作って: ' + url;
+  function extractUrlOrTitle(raw) {
+    var text = String(raw || '').trim();
+    if (!text) return '';
+    var match = text.match(/https?:\/\/[^\s<>"'）】]+/i) ||
+      text.match(/(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"'）】]*)?/i);
+    if (!match) return text;
+    var url = match[0].replace(/[。、,.!?！？]+$/, '');
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    return url;
+  }
+
+  function showResult(value) {
+    requestText.textContent = 'この漫画の関係図を作って: ' + value;
     result.classList.add('show');
     copyStatus.textContent = '';
   }
@@ -269,6 +280,7 @@
   try {
     var saved = window.localStorage.getItem(storageKey);
     if (saved) {
+      saved = extractUrlOrTitle(saved);
       input.value = saved;
       showResult(saved);
     }
@@ -278,12 +290,13 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    var url = input.value.trim();
-    if (!url) return;
+    var value = extractUrlOrTitle(input.value);
+    if (!value) return;
+    input.value = value;
     try {
-      window.localStorage.setItem(storageKey, url);
+      window.localStorage.setItem(storageKey, value);
     } catch (e) {}
-    showResult(url);
+    showResult(value);
     result.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
